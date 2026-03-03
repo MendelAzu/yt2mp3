@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <title>YT2MP3 CONVERTER</title>
+</head>
+<body>
+
+    <!-- This will containt the title and the input field -->
+    <div class="top-container">
+        <form action="/convert-mp3" method="POST"  id="form">
+            <h1>Youtube2MP3 Converter</h1>
+            <h2>A converter that doesnt give u a virus (hopefully)</h2>
+            <h4>Enter the Video ID</h4>
+            <div>
+                <input type="text" name="videoID" placeHolder="Video ID"><button id="convert-btn">Convert</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- This will output any the meesages (error or the link to download the mp3 file)  -->
+    <div class="bottom-containter">
+
+        <!-- Using ejs, this block will check if you are able to download the youtube link and  -->
+        <% if (typeof success !== "undefined" && success) { %>
+            <div class="success">
+                <p><%= song_title %></p>
+                <a href="<%= song_link %>"><button id="download-btn">DOWNLOAD</button></a>
+            </div>
+        <% } else if (typeof success !== "undefined" && !success && message) { %>
+            <div class="errors">
+                <p><%= message %></p>
+            </div>
+        <% } %>
+    </div>
+    
+</body>
+</html>

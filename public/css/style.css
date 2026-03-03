@@ -1,0 +1,151 @@
+/* ------------------------------
+   Global Reset + Base Styling
+--------------------------------*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #1e1e2f, #2a2a40);
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+/* ------------------------------
+   Top Container (Form Section)
+--------------------------------*/
+.top-container {
+    background: #2f2f47;
+    padding: 40px 35px;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 550px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+.top-container h1 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.top-container h2 {
+    font-size: 1rem;
+    font-weight: 400;
+    opacity: 0.8;
+    margin-bottom: 25px;
+}
+
+.top-container h4 {
+    margin-bottom: 10px;
+    font-weight: 500;
+    opacity: 0.9;
+}
+
+.top-container input {
+    width: 70%;
+    padding: 12px 15px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+    margin-right: 10px;
+    background: #3b3b55;
+    color: #fff;
+    transition: 0.2s;
+}
+
+.top-container input:focus {
+    background: #464667;
+    transform: scale(1.03);
+}
+
+#convert-btn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #4f7cff;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+#convert-btn:hover {
+    background: #6a92ff;
+    transform: translateY(-2px);
+}
+
+/* ------------------------------
+   Bottom Container (Messages)
+--------------------------------*/
+.bottom-container {
+    margin-top: 30px;
+    width: 100%;
+    max-width: 550px;
+}
+
+.success, .errors {
+    padding: 25px;
+    border-radius: 14px;
+    text-align: center;
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+.success {
+    background: #1f3d2e;
+    border-left: 6px solid #4cff8f;
+}
+
+.errors {
+    background: #3d1f1f;
+    border-left: 6px solid #ff4f4f;
+}
+
+#download-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 25px;
+    background: #4cff8f;
+    color: #000;
+    font-weight: 700;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: 0.25s;
+}
+
+#download-btn:hover {
+    background: #6aff9f;
+    transform: translateY(-2px);
+}
+
+/* ------------------------------
+   Animations
+--------------------------------*/
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ------------------------------
+   Mobile Responsiveness
+--------------------------------*/
+@media (max-width: 480px) {
+    .top-container input {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    #convert-btn {
+        width: 100%;
+    }
+}
